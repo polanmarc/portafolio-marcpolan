@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marc Polan Escrich | Showcase Técnico & Trayectoria Profesional</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        },
+                        darkbg: '#0b0f17',
+                        darkcard: '#111827',
+                        darkborder: '#1f2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts, Font Awesome Icons & Three.js 3D Library -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Custom CSS Styles & Glassmorphic UI Tokens -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f17;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-nav {
+            background: rgba(11, 15, 23, 0.85);
+            backdrop-filter: blur(16px);
+        }
+        .glow-effect {
+            position: relative;
+        }
+        .glow-effect::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(45deg, #22c55e, #3b82f6, #a855f7);
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0.15;
+            transition: opacity 0.3s ease;
+        }
+        .glow-effect:hover::before {
+            opacity: 0.4;
+        }
+        pre code {
+            font-family: 'Fira Code', monospace;
+        }
+        /* Canvas 3D background positioning */
+        #hero3dCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: auto;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+    </style>
+</head>
+<body class="bg-darkbg text-gray-100 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- HEADER / NAVIGATION (Without contact trigger) -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-gray-800/80 transition-all duration-300" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center font-mono font-bold text-black shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                    MP
+                </div>
+                <div>
+                    <span class="font-bold text-lg text-white tracking-tight flex items-center gap-1">
+                        Marc Polan Escrich
+                        <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                    </span>
+                    <span class="text-xs text-brand-400 block font-mono">Software Engineer @ Vertical Ibérica</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#about" class="text-gray-300 hover:text-brand-400 transition-colors">Sobre mí</a>
+                <a href="#achievements" class="text-gray-300 hover:text-brand-400 transition-colors">Logros & Hitos</a>
+                <a href="#experience" class="text-gray-300 hover:text-brand-400 transition-colors">Empresas</a>
+                <a href="#projects" class="text-gray-300 hover:text-brand-400 transition-colors">Proyectos</a>
+                <a href="#api-portal" class="text-brand-400 hover:text-brand-300 transition-colors flex items-center gap-1.5 font-mono bg-brand-950/40 px-3 py-1.5 rounded-lg border border-brand-500/30">
+                    <i class="fa-solid fa-code-branch text-xs"></i> REST API Live
+                </a>
+                <a href="#skills" class="text-gray-300 hover:text-brand-400 transition-colors">Stack</a>
+            </nav>
+
+            <!-- External Profiles Links -->
+            <div class="hidden md:flex items-center gap-3">
+                <a href="https://github.com/polanmarc" target="_blank" rel="noopener noreferrer" class="p-2 text-gray-400 hover:text-white transition-colors" title="Perfil GitHub">
+                    <i class="fa-brands fa-github text-xl"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/marc-polan-escrich/" target="_blank" rel="noopener noreferrer" class="p-2 text-gray-400 hover:text-white transition-colors" title="Perfil LinkedIn">
+                    <i class="fa-brands fa-linkedin text-xl"></i>
+                </a>
+                <div class="bg-brand-950/80 border border-brand-500/30 text-brand-300 text-xs px-3 py-1.5 rounded-lg font-mono flex items-center gap-2">
+                    <i class="fa-solid fa-building"></i> Vertical Ibérica
+                </div>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobileMenuBtn" class="md:hidden p-2 text-gray-400 hover:text-white focus:outline-none">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-darkcard border-b border-gray-800 px-6 py-6 space-y-4">
+            <a href="#about" class="block text-gray-300 hover:text-brand-400">Sobre mí</a>
+            <a href="#achievements" class="block text-gray-300 hover:text-brand-400">Logros & Hitos</a>
+            <a href="#experience" class="block text-gray-300 hover:text-brand-400">Empresas</a>
+            <a href="#projects" class="block text-gray-300 hover:text-brand-400">Proyectos GitHub</a>
+            <a href="#api-portal" class="block text-brand-400 font-mono">API REST Live</a>
+            <a href="#skills" class="block text-gray-300 hover:text-brand-400">Stack Tecnológico</a>
+            <div class="pt-4 border-t border-gray-800 flex gap-4">
+                <a href="https://github.com/polanmarc" target="_blank" class="text-gray-400 hover:text-white"><i class="fa-brands fa-github text-2xl"></i></a>
+                <a href="https://www.linkedin.com/in/marc-polan-escrich/" target="_blank" class="text-gray-400 hover:text-white"><i class="fa-brands fa-linkedin text-2xl"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION WITH DYNAMIC THREE.JS 3D ANIMATION -->
+    <section id="hero" class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden min-h-[90vh] flex items-center">
+        <!-- Three.js Canvas Background Container -->
+        <canvas id="hero3dCanvas"></canvas>
+
+        <!-- Ambient Lighting & Glows -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-brand-500/10 blur-[140px] rounded-full pointer-events-none"></div>
+        <div class="absolute top-1/3 right-10 w-[300px] h-[300px] bg-blue-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Main Content Text -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-950/80 border border-brand-500/40 text-brand-400 text-xs font-mono shadow-lg backdrop-blur-md">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-400 animate-ping"></span>
+                        <span class="font-semibold">Software Engineer @ Vertical Ibérica</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        Desarrollador <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-400 via-emerald-300 to-blue-400">Full-Stack</span> & Arquitecto de Software
+                    </h1>
+
+                    <p class="text-lg text-gray-300 max-w-2xl leading-relaxed backdrop-blur-sm bg-darkbg/30 p-2 rounded-xl">
+                        Portafolio interactivo de logros, trayectoria en empresas de ingeniería y proyectos en producción. Especializado en arquitectura backend, integraciones avanzadas de <strong class="text-white">IA (Gemini/OpenAI)</strong>, sistemas <strong class="text-white">GIS</strong> e infraestructura web/móvil corporativa.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 text-xs text-gray-300 font-mono">
+                        <div class="flex items-center gap-2 bg-darkcard/90 px-3 py-2 rounded-lg border border-gray-800 backdrop-blur-md">
+                            <i class="fa-solid fa-building text-brand-400"></i> Vertical Ibérica (Actual)
+                        </div>
+                        <div class="flex items-center gap-2 bg-darkcard/90 px-3 py-2 rounded-lg border border-gray-800 backdrop-blur-md">
+                            <i class="fa-solid fa-location-dot text-brand-400"></i> Mataró / Barcelona
+                        </div>
+                        <div class="flex items-center gap-2 bg-darkcard/90 px-3 py-2 rounded-lg border border-gray-800 backdrop-blur-md">
+                            <i class="fa-solid fa-graduation-cap text-brand-400"></i> TecnoCampus (UPF)
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="pt-2 flex flex-wrap gap-4">
+                        <a href="#achievements" class="px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold transition-all shadow-lg shadow-brand-600/30 flex items-center gap-2">
+                            <i class="fa-solid fa-trophy"></i> Explorar Logros
+                        </a>
+                        <a href="#projects" class="px-6 py-3.5 rounded-xl bg-darkcard hover:bg-gray-800 border border-gray-700 text-gray-200 font-semibold transition-all flex items-center gap-2 font-mono">
+                            <i class="fa-solid fa-cubes text-brand-400"></i> Repositorios GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Interactive Dev JSON Card -->
+                <div class="lg:col-span-5">
+                    <div class="glass-panel rounded-2xl p-6 border border-gray-800 shadow-2xl relative glow-effect backdrop-blur-xl">
+                        <!-- Code Header -->
+                        <div class="flex items-center justify-between pb-4 mb-4 border-b border-gray-800">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+                                <span class="ml-2 font-mono text-xs text-gray-400">marc_profile.json</span>
+                            </div>
+                            <span class="text-xs font-mono text-brand-400 bg-brand-950 px-2 py-0.5 rounded border border-brand-800">v3.0.0 (3D)</span>
+                        </div>
+
+                        <!-- JSON Profile Snippet -->
+                        <pre class="font-mono text-xs text-gray-300 leading-relaxed overflow-x-auto p-3 bg-darkbg/90 rounded-xl border border-gray-800"><code>{
+  <span class="text-purple-400">"engineer"</span>: <span class="text-emerald-400">"Marc Polan Escrich"</span>,
+  <span class="text-purple-400">"current_company"</span>: <span class="text-emerald-400">"Vertical Ibérica"</span>,
+  <span class="text-purple-400">"role"</span>: <span class="text-emerald-400">"Programador Informático"</span>,
+  <span class="text-purple-400">"degree"</span>: <span class="text-emerald-400">"Ingeniería Informática UPF"</span>,
+  <span class="text-purple-400">"core_tech"</span>: [
+    <span class="text-amber-300">"Laravel"</span>, <span class="text-amber-300">"Python/FastAPI"</span>, <span class="text-amber-300">"React"</span>, 
+    <span class="text-amber-300">"Vue.js"</span>, <span class="text-amber-300">"React Native"</span>, <span class="text-amber-300">"OpenAI/Gemini"</span>,
+    <span class="text-amber-300">"OpenLayers GIS"</span>, <span class="text-amber-300">"MySQL"</span>
+  ],
+  <span class="text-purple-400">"3d_scene"</span>: <span class="text-blue-400">"Interactive Three.js Engine Active"</span>
+}</code></pre>
+
+                        <!-- Live Metrics -->
+                        <div class="grid grid-cols-3 gap-3 mt-4 pt-4 border-t border-gray-800 text-center font-mono">
+                            <div class="p-2 bg-darkbg/60 rounded-lg">
+                                <span class="block text-lg font-bold text-brand-400">3+</span>
+                                <span class="text-[10px] text-gray-400 uppercase">Años Exp.</span>
+                            </div>
+                            <div class="p-2 bg-darkbg/60 rounded-lg">
+                                <span class="block text-lg font-bold text-blue-400">18+</span>
+                                <span class="text-[10px] text-gray-400 uppercase">Proyectos</span>
+                            </div>
+                            <div class="p-2 bg-darkbg/60 rounded-lg">
+                                <span class="block text-lg font-bold text-purple-400">100%</span>
+                                <span class="text-[10px] text-gray-400 uppercase">Enfocado</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS & MILESTONES SECTION -->
+    <section id="achievements" class="py-20 bg-darkcard/50 border-y border-gray-800/80 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-brand-400 font-mono text-sm uppercase tracking-wider">Demostración de Impacto</span>
+                <h2 class="text-3xl font-bold text-white mt-1">Logros Destacados & Hitos Técnicos</h2>
+                <p class="text-gray-400 text-sm mt-2">Soluciones clave diseñadas e implementadas a lo largo de mi trayectoria laboral y académica.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Achievement 1 -->
+                <div class="p-6 rounded-2xl bg-darkcard border border-gray-800 hover:border-brand-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-950 border border-brand-800 flex items-center justify-center text-brand-400 mb-5 text-xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <div class="text-xs font-mono text-brand-400 mb-1">SINTELEC Informàtica</div>
+                    <h3 class="text-xl font-bold text-white mb-2">App Móvil de Gestión de Soporte</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Desarrollo integral de aplicación en <strong class="text-white">React Native</strong> con consumo de API REST en tiempo real, permitiendo a técnicos de campo gestionar partes e incidencias de forma remota.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                        <span class="px-2 py-0.5 bg-darkbg text-brand-400 rounded">React Native</span>
+                        <span class="px-2 py-0.5 bg-darkbg text-blue-300 rounded">REST API</span>
+                        <span class="px-2 py-0.5 bg-darkbg text-purple-300 rounded">Soporte Técnico</span>
+                    </div>
+                </div>
+
+                <!-- Achievement 2 -->
+                <div class="p-6 rounded-2xl bg-darkcard border border-gray-800 hover:border-brand-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-blue-950 border border-blue-800 flex items-center justify-center text-blue-400 mb-5 text-xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                    <div class="text-xs font-mono text-blue-400 mb-1">Vertical Ibérica</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Sistemas Corporativos & Programación</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Desarrollo y mantenimiento de software para la gestión interna de telecomunicaciones, automatización de procesos empresariales y optimización de redes TIC.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                        <span class="px-2 py-0.5 bg-darkbg text-blue-400 rounded">Desarrollo Software</span>
+                        <span class="px-2 py-0.5 bg-darkbg text-emerald-300 rounded">Telecom</span>
+                        <span class="px-2 py-0.5 bg-darkbg text-amber-300 rounded">Ciberseguridad</span>
+                    </div>
+                </div>
+
+                <!-- Achievement 3 -->
+                <div class="p-6 rounded-2xl bg-darkcard border border-gray-800 hover:border-brand-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-purple-950 border border-purple-800 flex items-center justify-center text-purple-400 mb-5 text-xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div class="text-xs font-mono text-purple-400 mb-1">IA & Open Source</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Gemini Search Grounding Engine</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Diseño e implementación de un motor conversacional con Google Gemini AI capaz de realizar <strong class="text-white">Búsqueda en Tiempo Real</strong>, parsing estricto de esquemas y exportación dinámica en PDF.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                        <span class="px-2 py-0.5 bg-darkbg text-purple-300 rounded">Gemini API</span>
+                        <span class="px-2 py-0.5 bg-darkbg text-emerald-400 rounded">Search Grounding</span>
+                        <span class="px-2 py-0.5 bg-darkbg text-blue-300 rounded">PDF Compiler</span>
+                    </div>
+                </div>
+
+                <!-- Achievement 4 -->
+                <div class="p-6 rounded-2xl bg-darkcard border border-gray-800 hover:border-brand-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-teal-950 border border-teal-800 flex items-center justify-center text-teal-400 mb-5 text-xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <div class="text-xs font-mono text-teal-400 mb-1">GIS & Cartografía</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Visor Cartográfico Catastral WMS</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Creación de plataforma GIS avanzada integrada con la API WMS del Catastro de España (EPSG:25831 / EPSG:3857), mediciones dinámicas de parcelas y motor de emergencias.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                        <span class="px-2 py-0.5 bg-darkbg text-teal-300 rounded">OpenLayers</span>
+                        <span class="px-2 py-0.5 bg-darkbg text-emerald-400 rounded">WMS Service</span>
+                        <span class="px-2 py-0.5 bg-darkbg text-blue-300 rounded">GeoJSON</span>
+                    </div>
+                </div>
+
+                <!-- Achievement 5 -->
+                <div class="p-6 rounded-2xl bg-darkcard border border-gray-800 hover:border-brand-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-950 border border-indigo-800 flex items-center justify-center text-indigo-400 mb-5 text-xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-spider"></i>
+                    </div>
+                    <div class="text-xs font-mono text-indigo-400 mb-1">Scraping & Automation</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Scraper Asíncrono con FastAPI</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Motor en Python con Playwright y BeautifulSoup para el descubrimiento automático de negocios locales sin presencia digital y pintado interactivo en mapas Leaflet.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                        <span class="px-2 py-0.5 bg-darkbg text-indigo-300 rounded">FastAPI</span>
+                        <span class="px-2 py-0.5 bg-darkbg text-amber-300 rounded">Playwright</span>
+                        <span class="px-2 py-0.5 bg-darkbg text-emerald-400 rounded">Leaflet</span>
+                    </div>
+                </div>
+
+                <!-- Achievement 6 -->
+                <div class="p-6 rounded-2xl bg-darkcard border border-gray-800 hover:border-brand-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-amber-950 border border-amber-800 flex items-center justify-center text-amber-400 mb-5 text-xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div class="text-xs font-mono text-amber-400 mb-1">TecnoCampus UPF</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Grado Univ. & TFG RaffeSpain</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Culminación con éxito de la titulación universitaria de grado con el desarrollo completo del proyecto de software <strong class="text-white">RaffeSpain</strong>.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                        <span class="px-2 py-0.5 bg-darkbg text-amber-300 rounded">TFG Grado</span>
+                        <span class="px-2 py-0.5 bg-darkbg text-purple-300 rounded">Ingeniería UPF</span>
+                        <span class="px-2 py-0.5 bg-darkbg text-emerald-400 rounded">Sistemas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE & COMPANIES SECTION -->
+    <section id="experience" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+                <div>
+                    <span class="text-brand-400 font-mono text-sm uppercase tracking-wider">Recorrido Profesional</span>
+                    <h2 class="text-3xl font-bold text-white mt-1">Empresas en las que he colaborado</h2>
+                </div>
+                <div class="text-gray-400 text-sm max-w-md">
+                    Historial laboral desde la gestión de infraestructura hasta el desarrollo e ingeniería de software empresarial.
+                </div>
+            </div>
+
+            <div class="relative border-l-2 border-gray-800 ml-4 md:ml-32 space-y-12">
+                <!-- Role 1: Vertical Ibérica (Current) -->
+                <div class="relative pl-8 md:pl-12 group">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-500 border-4 border-darkbg group-hover:scale-125 transition-transform"></div>
+                    <div class="md:absolute md:-left-32 md:top-1 font-mono text-xs text-brand-400 font-semibold mb-2 md:mb-0">
+                        Oct 2024 – Pres.
+                    </div>
+                    <div class="bg-darkcard border border-brand-500/40 rounded-2xl p-6 hover:border-brand-500 transition-all shadow-lg shadow-brand-950/50">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <div class="flex items-center gap-3">
+                                <h3 class="text-xl font-bold text-white">Programador Informático</h3>
+                                <span class="bg-brand-950 text-brand-400 border border-brand-800 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium">Empresa Actual</span>
+                            </div>
+                            <span class="text-gray-300 font-mono text-sm font-bold">Vertical Ibérica</span>
+                        </div>
+                        <p class="text-gray-300 text-sm mb-4">
+                            Desarrollo de proyectos de programación y soluciones tecnológicas integradas para la gestión corporativa, telecomunicaciones y sistemas empresariales TIC en Mataró.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 bg-darkbg rounded text-xs text-brand-400 font-mono">Desarrollo Software</span>
+                            <span class="px-2.5 py-1 bg-darkbg rounded text-xs text-gray-300 font-mono">Sistemas TIC</span>
+                            <span class="px-2.5 py-1 bg-darkbg rounded text-xs text-gray-300 font-mono">Ciberseguridad</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Role 2: SINTELEC -->
+                <div class="relative pl-8 md:pl-12 group">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-500 border-4 border-darkbg group-hover:scale-125 transition-transform"></div>
+                    <div class="md:absolute md:-left-32 md:top-1 font-mono text-xs text-gray-400 font-semibold mb-2 md:mb-0">
+                        Oct 2023 – Abr 2024
+                    </div>
+                    <div class="bg-darkcard border border-gray-800 rounded-2xl p-6 hover:border-gray-700 transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-white">Desarrollador Web & Mobile Full-Stack</h3>
+                            <span class="bg-blue-950 text-blue-400 border border-blue-800 px-3 py-1 rounded-full text-xs font-mono font-medium">SINTELEC Informàtica</span>
+                        </div>
+                        <p class="text-gray-300 text-sm mb-4 leading-relaxed">
+                            Creación de la plataforma web adaptada para el software corporativo <strong class="text-white">AlfaWin</strong> (Laravel, Vue.js, Sass, MySQL, consumo de API) y desarrollo de una <strong class="text-white">Aplicación Móvil en React Native</strong> para técnicos con gestión de tickets en tiempo real y autenticación API.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 bg-darkbg rounded text-xs text-gray-300 font-mono">Laravel</span>
+                            <span class="px-2.5 py-1 bg-darkbg rounded text-xs text-gray-300 font-mono">Vue.js</span>
+                            <span class="px-2.5 py-1 bg-darkbg rounded text-xs text-gray-300 font-mono">React Native</span>
+                            <span class="px-2.5 py-1 bg-darkbg rounded text-xs text-gray-300 font-mono">REST API</span>
+                            <span class="px-2.5 py-1 bg-darkbg rounded text-xs text-gray-300 font-mono">MySQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Role 3: Escola Pia Mataró -->
+                <div class="relative pl-8 md:pl-12 group">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gray-600 border-4 border-darkbg group-hover:scale-125 transition-transform"></div>
+                    <div class="md:absolute md:-left-32 md:top-1 font-mono text-xs text-gray-400 font-semibold mb-2 md:mb-0">
+                        Nov 2021 – Jun 2022
+                    </div>
+                    <div class="bg-darkcard border border-gray-800 rounded-2xl p-6 hover:border-gray-700 transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-white">Técnico Informático y Sistemas</h3>
+                            <span class="bg-gray-800 text-gray-300 border border-gray-700 px-3 py-1 rounded-full text-xs font-mono font-medium">Escola Pia Mataró</span>
+                        </div>
+                        <p class="text-gray-300 text-sm mb-4">
+                            Soporte de infraestructura, reparación física de Chromebooks, mantenimiento de software en entornos Windows 10 y Ubuntu Linux, e instalación de cableado estructurado.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 bg-darkbg rounded text-xs text-gray-300 font-mono">Linux / Ubuntu</span>
+                            <span class="px-2.5 py-1 bg-darkbg rounded text-xs text-gray-300 font-mono">Windows 10</span>
+                            <span class="px-2.5 py-1 bg-darkbg rounded text-xs text-gray-300 font-mono">Redes & Cableado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Degree: TecnoCampus UPF -->
+                <div class="relative pl-8 md:pl-12 group">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-purple-500 border-4 border-darkbg group-hover:scale-125 transition-transform"></div>
+                    <div class="md:absolute md:-left-32 md:top-1 font-mono text-xs text-purple-400 font-semibold mb-2 md:mb-0">
+                        Grado Univ.
+                    </div>
+                    <div class="bg-darkcard border border-purple-900/40 rounded-2xl p-6 hover:border-purple-800/60 transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-white">Grado en Ingeniería Informática de Gestión y Sistemas</h3>
+                            <span class="bg-purple-950 text-purple-300 border border-purple-800 px-3 py-1 rounded-full text-xs font-mono font-medium">TecnoCampus (UPF)</span>
+                        </div>
+                        <p class="text-gray-300 text-sm mb-3">
+                            Formación oficial en la Universitat Pompeu Fabra con enfoque en ingeniería de software, arquitectura de sistemas, gestión de proyectos e inteligencia de negocio.
+                        </p>
+                        <div class="text-xs text-gray-400 font-mono bg-darkbg/60 p-2.5 rounded-lg border border-gray-800">
+                            🎓 Trabajo Final de Grado (TFG): <span class="text-purple-300 font-semibold">RaffeSpain</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SHOWCASE SECTION -->
+    <section id="projects" class="py-20 bg-darkcard/30 border-t border-gray-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-brand-400 font-mono text-sm uppercase tracking-wider">Código Abierto & Muestras</span>
+                    <h2 class="text-3xl font-bold text-white mt-1">Proyectos Destacados en GitHub</h2>
+                </div>
+                
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2 font-mono text-xs" id="projectFilters">
+                    <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-lg bg-brand-600 text-white font-medium transition-all">Todos</button>
+                    <button data-filter="ai" class="filter-btn px-3.5 py-2 rounded-lg bg-darkcard hover:bg-gray-800 border border-gray-700 text-gray-300 transition-all">IA & Automation</button>
+                    <button data-filter="gis" class="filter-btn px-3.5 py-2 rounded-lg bg-darkcard hover:bg-gray-800 border border-gray-700 text-gray-300 transition-all">GIS & Maps</button>
+                    <button data-filter="web" class="filter-btn px-3.5 py-2 rounded-lg bg-darkcard hover:bg-gray-800 border border-gray-700 text-gray-300 transition-all">Full-Stack / Web</button>
+                </div>
+            </div>
+
+            <!-- GitHub Status Banner -->
+            <div class="mb-8 p-4 rounded-xl bg-darkcard border border-gray-800 flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
+                <div class="flex items-center gap-3">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span class="text-gray-300">Conectado a GitHub API (<span class="text-brand-400">polanmarc</span>)</span>
+                </div>
+                <button id="syncGithubBtn" class="text-gray-400 hover:text-white flex items-center gap-2 bg-darkbg px-3 py-1.5 rounded border border-gray-700 hover:border-gray-500 transition-colors">
+                    <i class="fa-solid fa-rotate text-xs"></i> Actualizar Estados
+                </button>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
+                
+                <!-- Project 1: Trip Planner AI -->
+                <div class="project-card group rounded-2xl bg-darkcard border border-gray-800 hover:border-brand-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="ai">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-purple-950 text-purple-300 border border-purple-800">
+                                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Gemini AI
+                            </span>
+                            <span class="text-xs text-gray-400 font-mono">trip-planner</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors mb-2">Trip Planner AI Engine</h3>
+                        <p class="text-gray-400 text-sm mb-4 leading-relaxed line-clamp-3">
+                            Planificador inteligente de viajes con Google Gemini AI, verificación grounding mediante Google Search, esquemas de validación estricta y exportación en PDF.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-4">
+                            <span class="px-2 py-0.5 bg-darkbg text-emerald-400 rounded">React</span>
+                            <span class="px-2.5 py-0.5 bg-darkbg text-purple-300 rounded">Gemini API</span>
+                            <span class="px-2.5 py-0.5 bg-darkbg text-blue-300 rounded">Search Grounding</span>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 bg-darkbg/50 border-t border-gray-800/80 flex items-center justify-between text-xs font-mono">
+                        <a href="https://github.com/polanmarc/trip-planner" target="_blank" class="text-gray-300 hover:text-brand-400 flex items-center gap-1">
+                            <i class="fa-brands fa-github"></i> Código
+                        </a>
+                        <button onclick="openProjectModal('trip-planner')" class="text-brand-400 hover:text-brand-300 flex items-center gap-1 font-semibold">
+                            Detalles <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2: Mataró GIS Mapa -->
+                <div class="project-card group rounded-2xl bg-darkcard border border-gray-800 hover:border-brand-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="gis">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-blue-950 text-blue-300 border border-blue-800">
+                                <i class="fa-solid fa-map-location-dot mr-1"></i> GIS Municipal
+                            </span>
+                            <span class="text-xs text-gray-400 font-mono">mataro-mapa</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors mb-2">Visor Cartográfico GIS Mataró</h3>
+                        <p class="text-gray-400 text-sm mb-4 leading-relaxed line-clamp-3">
+                            Plataforma GIS con React y OpenLayers para visualización municipal: integración WMS de Catastro, búsquedas geográficas Nominatim, medición de áreas y simulador de emergencias.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-4">
+                            <span class="px-2 py-0.5 bg-darkbg text-emerald-400 rounded">React</span>
+                            <span class="px-2 py-0.5 bg-darkbg text-blue-400 rounded">OpenLayers</span>
+                            <span class="px-2 py-0.5 bg-darkbg text-amber-300 rounded">Catastro WMS</span>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 bg-darkbg/50 border-t border-gray-800/80 flex items-center justify-between text-xs font-mono">
+                        <a href="https://github.com/polanmarc/mataro-mapa" target="_blank" class="text-gray-300 hover:text-brand-400 flex items-center gap-1">
+                            <i class="fa-brands fa-github"></i> Código
+                        </a>
+                        <button onclick="openProjectModal('mataro-mapa')" class="text-brand-400 hover:text-brand-300 flex items-center gap-1 font-semibold">
+                            Detalles <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3: LeadScout AI -->
+                <div class="project-card group rounded-2xl bg-darkcard border border-gray-800 hover:border-brand-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="ai">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-amber-950 text-amber-300 border border-amber-800">
+                                <i class="fa-solid fa-robot mr-1"></i> Automation / B2B
+                            </span>
+                            <span class="text-xs text-gray-400 font-mono">leadscout-ai</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors mb-2">LeadScout AI Prospector</h3>
+                        <p class="text-gray-400 text-sm mb-4 leading-relaxed line-clamp-3">
+                            Aplicación en Python Flask para localización y puntuación heurística de prospectos comerciales mediante Apify Google Maps, auditoría opcional OpenAI y exportación en CSV.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-4">
+                            <span class="px-2 py-0.5 bg-darkbg text-yellow-300 rounded">Python Flask</span>
+                            <span class="px-2 py-0.5 bg-darkbg text-emerald-400 rounded">OpenAI API</span>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 bg-darkbg/50 border-t border-gray-800/80 flex items-center justify-between text-xs font-mono">
+                        <a href="https://github.com/polanmarc/leadscout-ai" target="_blank" class="text-gray-300 hover:text-brand-400 flex items-center gap-1">
+                            <i class="fa-brands fa-github"></i> Código
+                        </a>
+                        <button onclick="openProjectModal('leadscout-ai')" class="text-brand-400 hover:text-brand-300 flex items-center gap-1 font-semibold">
+                            Detalles <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 4: Geo Lead Hunter -->
+                <div class="project-card group rounded-2xl bg-darkcard border border-gray-800 hover:border-brand-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="gis">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-red-950 text-red-300 border border-red-800">
+                                <i class="fa-solid fa-spider mr-1"></i> Scraping & Maps
+                            </span>
+                            <span class="text-xs text-gray-400 font-mono">geo-lead-hunter</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors mb-2">Geo Lead Hunter Engine</h3>
+                        <p class="text-gray-400 text-sm mb-4 leading-relaxed line-clamp-3">
+                            API con FastAPI, Playwright y BeautifulSoup para la detección de negocios locales sin página web activa, sincronizado con visor dinámico en Leaflet.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-4">
+                            <span class="px-2 py-0.5 bg-darkbg text-emerald-300 rounded">FastAPI</span>
+                            <span class="px-2 py-0.5 bg-darkbg text-blue-300 rounded">Playwright</span>
+                            <span class="px-2 py-0.5 bg-darkbg text-green-300 rounded">Leaflet</span>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 bg-darkbg/50 border-t border-gray-800/80 flex items-center justify-between text-xs font-mono">
+                        <a href="https://github.com/polanmarc/geo-lead-hunter" target="_blank" class="text-gray-300 hover:text-brand-400 flex items-center gap-1">
+                            <i class="fa-brands fa-github"></i> Código
+                        </a>
+                        <button onclick="openProjectModal('geo-lead-hunter')" class="text-brand-400 hover:text-brand-300 flex items-center gap-1 font-semibold">
+                            Detalles <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 5: Ajedrez Grafo Dígrafo -->
+                <div class="project-card group rounded-2xl bg-darkcard border border-gray-800 hover:border-brand-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="web">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-teal-950 text-teal-300 border border-teal-800">
+                                <i class="fa-solid fa-chess-knight mr-1"></i> Teoría de Grafos
+                            </span>
+                            <span class="text-xs text-gray-400 font-mono">ajedrezGrafo</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors mb-2">Ajedrez Grafo Dígrafo</h3>
+                        <p class="text-gray-400 text-sm mb-4 leading-relaxed line-clamp-3">
+                            Visualizador interactivo de movimientos y relaciones entre piezas de ajedrez representadas como un grafo dirigido utilizando vis-network y JavaScript puro.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-4">
+                            <span class="px-2 py-0.5 bg-darkbg text-yellow-400 rounded">JavaScript</span>
+                            <span class="px-2 py-0.5 bg-darkbg text-teal-300 rounded">vis-network</span>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 bg-darkbg/50 border-t border-gray-800/80 flex items-center justify-between text-xs font-mono">
+                        <a href="https://github.com/polanmarc/ajedrezGrafoDigrafo" target="_blank" class="text-gray-300 hover:text-brand-400 flex items-center gap-1">
+                            <i class="fa-brands fa-github"></i> Código
+                        </a>
+                        <button onclick="openProjectModal('ajedrezGrafoDigrafo')" class="text-brand-400 hover:text-brand-300 flex items-center gap-1 font-semibold">
+                            Detalles <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 6: AlfaWin Portal -->
+                <div class="project-card group rounded-2xl bg-darkcard border border-gray-800 hover:border-brand-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="web">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-indigo-950 text-indigo-300 border border-indigo-800">
+                                <i class="fa-solid fa-building mr-1"></i> Empresa / SINTELEC
+                            </span>
+                            <span class="text-xs text-gray-400 font-mono">Web_Alfawin</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors mb-2">Portal AlfaWin & App Móvil</h3>
+                        <p class="text-gray-400 text-sm mb-4 leading-relaxed line-clamp-3">
+                            Plataforma corporativa full-stack desarrollada en SINTELEC. Backend Laravel, frontend responsive Vue.js + Sass y extensión móvil en React Native para soporte en campo.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-4">
+                            <span class="px-2 py-0.5 bg-darkbg text-red-400 rounded">Laravel</span>
+                            <span class="px-2 py-0.5 bg-darkbg text-emerald-400 rounded">Vue.js</span>
+                            <span class="px-2 py-0.5 bg-darkbg text-blue-400 rounded">React Native</span>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 bg-darkbg/50 border-t border-gray-800/80 flex items-center justify-between text-xs font-mono">
+                        <a href="https://github.com/polanmarc/Web_Alfawin" target="_blank" class="text-gray-300 hover:text-brand-400 flex items-center gap-1">
+                            <i class="fa-brands fa-github"></i> Código
+                        </a>
+                        <button onclick="openProjectModal('Web_Alfawin')" class="text-brand-400 hover:text-brand-300 flex items-center gap-1 font-semibold">
+                            Detalles <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE REST API PORTAL SECTION -->
+    <section id="api-portal" class="py-20 relative overflow-hidden bg-darkbg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-400 font-mono text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-brand-950/80 border border-brand-800 inline-block mb-3">
+                    <i class="fa-solid fa-plug mr-1.5"></i> Developer API Playground
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+                    API REST para Consultas de Trayectoria
+                </h2>
+                <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+                    Usa esta API interactiva integrada para consultar mi perfil, repositorios de GitHub, hitos empresariales y stack técnico en tiempo real.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left Control Panel -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="glass-panel rounded-2xl p-6 border border-gray-800">
+                        <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-brand-400"></i> Seleccionar Endpoint
+                        </h3>
+
+                        <div class="space-y-3 font-mono text-xs">
+                            <button onclick="selectEndpoint('get-projects')" id="ep-get-projects" class="endpoint-btn w-full text-left p-3 rounded-xl bg-brand-950/60 border border-brand-500/50 hover:bg-brand-900/40 transition-all flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded bg-green-500/20 text-green-400 font-bold">GET</span>
+                                    <span class="text-white">/api/v1/projects</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+                            </button>
+
+                            <button onclick="selectEndpoint('get-profile')" id="ep-get-profile" class="endpoint-btn w-full text-left p-3 rounded-xl bg-darkcard border border-gray-800 hover:border-gray-700 transition-all flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded bg-green-500/20 text-green-400 font-bold">GET</span>
+                                    <span class="text-white">/api/v1/profile</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+                            </button>
+
+                            <button onclick="selectEndpoint('get-achievements')" id="ep-get-achievements" class="endpoint-btn w-full text-left p-3 rounded-xl bg-darkcard border border-gray-800 hover:border-gray-700 transition-all flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded bg-green-500/20 text-green-400 font-bold">GET</span>
+                                    <span class="text-white">/api/v1/achievements</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+                            </button>
+
+                            <button onclick="selectEndpoint('get-github')" id="ep-get-github" class="endpoint-btn w-full text-left p-3 rounded-xl bg-darkcard border border-gray-800 hover:border-gray-700 transition-all flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded bg-green-500/20 text-green-400 font-bold">GET</span>
+                                    <span class="text-white">/api/v1/github/stats</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+                            </button>
+                        </div>
+
+                        <div class="mt-6 pt-6 border-t border-gray-800">
+                            <label class="block text-xs font-mono text-gray-400 mb-2">Generar cliente en:</label>
+                            <div class="grid grid-cols-3 gap-2 text-xs font-mono" id="langTabs">
+                                <button onclick="setApiLanguage('js')" id="lang-js" class="lang-tab px-3 py-1.5 rounded-lg bg-brand-600 text-white font-medium">JavaScript</button>
+                                <button onclick="setApiLanguage('python')" id="lang-python" class="lang-tab px-3 py-1.5 rounded-lg bg-darkbg text-gray-400 border border-gray-800 hover:text-white">Python</button>
+                                <button onclick="setApiLanguage('curl')" id="lang-curl" class="lang-tab px-3 py-1.5 rounded-lg bg-darkbg text-gray-400 border border-gray-800 hover:text-white">cURL</button>
+                            </div>
+                        </div>
+
+                        <button onclick="executeApiTest()" class="w-full mt-6 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-emerald-500 hover:from-brand-500 hover:to-emerald-400 text-white font-bold text-sm transition-all shadow-lg shadow-brand-600/30 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-play text-xs"></i> Ejecutar Consultas HTTP
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Code & Output Panel -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-darkcard rounded-2xl border border-gray-800 overflow-hidden">
+                        <div class="px-4 py-3 bg-darkbg/90 border-b border-gray-800 flex items-center justify-between text-xs font-mono">
+                            <span class="text-gray-400" id="apiSnippetTitle">Código de Integración Client-Side</span>
+                            <button onclick="copyCodeSnippet()" class="text-brand-400 hover:text-brand-300 flex items-center gap-1">
+                                <i class="fa-regular fa-copy"></i> Copiar
+                            </button>
+                        </div>
+                        <pre class="p-4 font-mono text-xs text-emerald-300 bg-darkbg/50 overflow-x-auto min-h-[140px]"><code id="apiCodeSnippet">// Cargando código de integración...</code></pre>
+                    </div>
+
+                    <div class="bg-darkcard rounded-2xl border border-gray-800 overflow-hidden">
+                        <div class="px-4 py-3 bg-darkbg/90 border-b border-gray-800 flex items-center justify-between text-xs font-mono">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <span class="text-white font-bold">Respuesta HTTP (200 OK)</span>
+                            </div>
+                            <span class="text-gray-500" id="apiResponseTime">0 ms</span>
+                        </div>
+                        <pre class="p-4 font-mono text-xs text-gray-300 bg-[#070a0f] overflow-x-auto max-h-[300px]"><code id="apiJsonOutput">{
+  "status": "ready",
+  "message": "Haz clic en 'Ejecutar Consultas HTTP' para probar la API."
+}</code></pre>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="py-20 bg-darkcard/40 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-brand-400 font-mono text-sm uppercase tracking-wider">Habilidades Técnicas</span>
+                <h2 class="text-3xl font-bold text-white mt-1">Stack Tecnológico & Capacidades</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Backend Stack -->
+                <div class="p-6 rounded-2xl bg-darkcard border border-gray-800">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2 border-b border-gray-800 pb-3">
+                        <i class="fa-solid fa-server text-brand-400"></i> Backend & APIs
+                    </h3>
+                    <ul class="space-y-2.5 text-xs font-mono text-gray-300">
+                        <li class="flex items-center justify-between"><span>PHP / Laravel</span> <span class="text-brand-400">Avanzado</span></li>
+                        <li class="flex items-center justify-between"><span>Python (Flask / FastAPI)</span> <span class="text-brand-400">Avanzado</span></li>
+                        <li class="flex items-center justify-between"><span>Node.js / Express</span> <span class="text-gray-400">Intermedio</span></li>
+                        <li class="flex items-center justify-between"><span>RESTful & JSON APIs</span> <span class="text-brand-400">Avanzado</span></li>
+                    </ul>
+                </div>
+
+                <!-- Frontend Stack -->
+                <div class="p-6 rounded-2xl bg-darkcard border border-gray-800">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2 border-b border-gray-800 pb-3">
+                        <i class="fa-solid fa-desktop text-blue-400"></i> Frontend & Mobile
+                    </h3>
+                    <ul class="space-y-2.5 text-xs font-mono text-gray-300">
+                        <li class="flex items-center justify-between"><span>React / JSX</span> <span class="text-brand-400">Avanzado</span></li>
+                        <li class="flex items-center justify-between"><span>Vue.js</span> <span class="text-brand-400">Avanzado</span></li>
+                        <li class="flex items-center justify-between"><span>React Native</span> <span class="text-blue-400">Mobile</span></li>
+                        <li class="flex items-center justify-between"><span>Tailwind / Sass</span> <span class="text-brand-400">Avanzado</span></li>
+                    </ul>
+                </div>
+
+                <!-- Data, GIS & AI -->
+                <div class="p-6 rounded-2xl bg-darkcard border border-gray-800">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2 border-b border-gray-800 pb-3">
+                        <i class="fa-solid fa-brain text-purple-400"></i> IA, GIS & Data
+                    </h3>
+                    <ul class="space-y-2.5 text-xs font-mono text-gray-300">
+                        <li class="flex items-center justify-between"><span>Gemini & OpenAI APIs</span> <span class="text-purple-400">Integración</span></li>
+                        <li class="flex items-center justify-between"><span>OpenLayers / Leaflet</span> <span class="text-purple-400">GIS Engine</span></li>
+                        <li class="flex items-center justify-between"><span>MySQL / MongoDB</span> <span class="text-brand-400">Avanzado</span></li>
+                        <li class="flex items-center justify-between"><span>Catastro WMS / GeoJSON</span> <span class="text-purple-400">GIS</span></li>
+                    </ul>
+                </div>
+
+                <!-- Certifications & Languages -->
+                <div class="p-6 rounded-2xl bg-darkcard border border-gray-800">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2 border-b border-gray-800 pb-3">
+                        <i class="fa-solid fa-certificate text-amber-400"></i> Certificados & Idiomas
+                    </h3>
+                    <div class="space-y-3 text-xs">
+                        <div class="p-2 bg-darkbg rounded border border-gray-800">
+                            <span class="block text-white font-semibold">Especialista en Python</span>
+                            <span class="text-gray-400 font-mono text-[10px]">LinkedIn Learning</span>
+                        </div>
+                        <div class="p-2 bg-darkbg rounded border border-gray-800">
+                            <span class="block text-white font-semibold">Catalán C1 / Español Nativo</span>
+                            <span class="text-gray-400 font-mono text-[10px]">Inglés Profesional de Trabajo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROFESSIONAL PRESENCE & PROFILE SECTION (NO CONTACT FORM) -->
+    <section id="presence" class="py-20 bg-darkbg border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-panel p-8 sm:p-12 rounded-3xl border border-gray-800 text-center max-w-4xl mx-auto space-y-6 relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-brand-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-950 border border-brand-800 text-brand-400 text-xs font-mono">
+                    <i class="fa-solid fa-building text-xs"></i>
+                    <span>Actualmente integrante del equipo de Vertical Ibérica</span>
+                </div>
+
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+                    Presencia Profesional & Redes
+                </h2>
+
+                <p class="text-gray-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                    Actualmente desarrollando software y soluciones avanzadas en <strong class="text-white">Vertical Ibérica</strong>. Puedes seguir mi actividad técnica, código abierto y publicaciones en las siguientes plataformas oficiales:
+                </p>
+
+                <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+                    <a href="https://www.linkedin.com/in/marc-polan-escrich/" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all shadow-lg shadow-blue-600/25 flex items-center gap-2">
+                        <i class="fa-brands fa-linkedin text-lg"></i> Perfil LinkedIn
+                    </a>
+                    <a href="https://github.com/polanmarc" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-semibold text-sm transition-all border border-gray-700 flex items-center gap-2">
+                        <i class="fa-brands fa-github text-lg"></i> Repositorios GitHub
+                    </a>
+                    <a href="https://www.tecnocampus.cat" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-purple-950 hover:bg-purple-900 border border-purple-800 text-purple-200 font-semibold text-sm transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap text-lg"></i> TecnoCampus UPF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-8 bg-darkbg border-t border-gray-800 text-xs font-mono text-gray-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                © 2026 Marc Polan Escrich. Software Engineer @ Vertical Ibérica.
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#hero" class="hover:text-gray-300">Volver arriba ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PROJECT DETAILS MODAL -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-darkcard border border-gray-800 rounded-2xl max-w-2xl w-full p-6 space-y-4 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeProjectModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS CONTAINER -->
+    <div id="toastContainer" class="fixed bottom-6 right-6 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- JAVASCRIPT APP LOGIC & THREE.JS 3D ENGINE -->
+    <script>
+        
+        // Data Store
+        const PORTFOLIO_DATA = {
+            profile: {
+                name: "Marc Polan Escrich",
+                role: "Software Engineer",
+                currentCompany: "Vertical Ibérica",
+                location: "Mataró, Catalonia, Spain",
+                degree: "Degree in Management & Information Systems Engineering - TecnoCampus (UPF)",
+                companies: [
+                    { company: "Vertical Ibérica", role: "Software Developer", status: "Current Position" },
+                    { company: "SINTELEC Informàtica", role: "Web & Mobile Developer", status: "Past Experience" },
+                    { company: "Escola Pia Mataró", role: "IT Systems Technician", status: "Past Experience" }
+                ]
+            },
+            achievements: [
+                "Desarrollo de App Móvil React Native para soporte de campo en SINTELEC",
+                "Integración de Gemini AI con Search Grounding en tiempo real y exportador PDF",
+                "Plataforma GIS de Mataró integrada con WMS Catastro de España (EPSG:25831)",
+                "Scraper asíncrono B2B con FastAPI, Playwright y mapa interactivo Leaflet",
+                "Titulación oficial de Grado en Ingeniería Informática (TecnoCampus UPF) - TFG RaffeSpain"
+            ],
+            projects: [
+                {
+                    id: "trip-planner",
+                    title: "Trip Planner AI Engine",
+                    repo: "polanmarc/trip-planner",
+                    category: "ai",
+                    tech: ["React", "Gemini API", "Search Grounding"],
+                    description: "Planificador de viajes impulsado por IA Gemini con validaciones JSON estrictas, reintentos y exportación PDF.",
+                    highlights: ["Google Search Grounding", "Retry loop", "Client-side PDF compilation"]
+                },
+                {
+                    id: "mataro-mapa",
+                    title: "Visor Cartográfico GIS Mataró",
+                    repo: "polanmarc/mataro-mapa",
+                    category: "gis",
+                    tech: ["React", "OpenLayers", "Catastro WMS"],
+                    description: "Sistema de información geográfica con OpenLayers, capas del Catastro WMS, medición espacial y simulador de emergencias.",
+                    highlights: ["Catastro WMS", "Dual Projections EPSG", "Emergency Engine"]
+                },
+                {
+                    id: "leadscout-ai",
+                    title: "LeadScout AI Prospector",
+                    repo: "polanmarc/leadscout-ai",
+                    category: "ai",
+                    tech: ["Python Flask", "OpenAI API"],
+                    description: "Herramienta B2B para rastreo de empresas, evaluación de presencia digital mediante IA y exportación comercial.",
+                    highlights: ["Heuristic Scoring", "OpenAI Audit", "CSV Sanitization"]
+                },
+                {
+                    id: "geo-lead-hunter",
+                    title: "Geo Lead Hunter Engine",
+                    repo: "polanmarc/geo-lead-hunter",
+                    category: "gis",
+                    tech: ["FastAPI", "Playwright", "Leaflet"],
+                    description: "Scraper asíncrono con FastAPI y Playwright para detectar empresas sin web sincronizado con mapa en Leaflet.",
+                    highlights: ["Automated Maps Scraping", "FastAPI Endpoints", "Interactive Leaflet UI"]
+                },
+                {
+                    id: "ajedrezGrafoDigrafo",
+                    title: "Ajedrez Grafo Dígrafo",
+                    repo: "polanmarc/ajedrezGrafoDigrafo",
+                    category: "web",
+                    tech: ["JavaScript", "vis-network"],
+                    description: "Visualización de teoría de grafos aplicada a las aperturas y movimientos tácticos del ajedrez.",
+                    highlights: ["Directed Graph Rendering", "Zero dependencies", "Node physics"]
+                },
+                {
+                    id: "Web_Alfawin",
+                    title: "Portal AlfaWin & Mobile App",
+                    repo: "polanmarc/Web_Alfawin",
+                    category: "web",
+                    tech: ["Laravel", "Vue.js", "React Native"],
+                    description: "Página web adaptada al software corporativo AlfaWin e integración con aplicación móvil para técnicos de SINTELEC.",
+                    highlights: ["Laravel API Integration", "React Native Mobile Tickets", "Vue.js Responsive"]
+                }
+            ]
+        };
+
+        let selectedEndpoint = 'get-projects';
+        let selectedLanguage = 'js';
+
+        // Window Load Initializer
+        window.onload = function() {
+            init3DScene();
+            initMobileMenu();
+            initProjectFilters();
+            updateApiPlayground();
+            fetchGithubStats();
+        };
+
+        function init3DScene() {
+            const canvas = document.getElementById('hero3dCanvas');
+            if (!canvas || !window.THREE) return;
+
+            // Scene, Camera & Renderer Setup
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 25;
+
+            const renderer = new THREE.WebGLRenderer({
+                canvas: canvas,
+                alpha: true,
+                antialias: true,
+                powerPreference: "high-performance"
+            });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // Floating Central Geometric Tech Object (TorusKnot Wireframe)
+            const torusGeo = new THREE.TorusKnotGeometry(6, 1.8, 128, 32);
+            const torusMat = new THREE.MeshBasicMaterial({
+                color: 0x22c55e,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.25
+            });
+            const torusMesh = new THREE.Mesh(torusGeo, torusMat);
+            scene.add(torusMesh);
+
+            // Inner Floating Core (Icosahedron)
+            const coreGeo = new THREE.IcosahedronGeometry(3, 1);
+            const coreMat = new THREE.MeshBasicMaterial({
+                color: 0x3b82f6,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.4
+            });
+            const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+            scene.add(coreMesh);
+
+            // Ambient 3D Particle Cloud
+            const particlesCount = 350;
+            const positions = new Float32Array(particlesCount * 3);
+            const colors = new Float32Array(particlesCount * 3);
+
+            for (let i = 0; i < particlesCount * 3; i += 3) {
+                positions[i] = (Math.random() - 0.5) * 80;
+                positions[i + 1] = (Math.random() - 0.5) * 80;
+                positions[i + 2] = (Math.random() - 0.5) * 80;
+
+                colors[i] = 0.13;     // Red channel
+                colors[i + 1] = 0.77; // Green channel
+                colors[i + 2] = 0.36; // Blue channel
+            }
+
+            const particlesGeo = new THREE.BufferGeometry();
+            particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            particlesGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const particlesMat = new THREE.PointsMaterial({
+                size: 0.35,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.7
+            });
+
+            const particleSystem = new THREE.Points(particlesGeo, particlesMat);
+            scene.add(particleSystem);
+
+            // Dynamic Mouse Tracking Interaction
+            let mouseX = 0;
+            let mouseY = 0;
+            let targetX = 0;
+            let targetY = 0;
+
+            const windowHalfX = window.innerWidth / 2;
+            const windowHalfY = window.innerHeight / 2;
+
+            function onMouseMove(event) {
+                mouseX = (event.clientX - windowHalfX) * 0.0015;
+                mouseY = (event.clientY - windowHalfY) * 0.0015;
+            }
+
+            window.addEventListener('mousemove', onMouseMove);
+            window.addEventListener('touchmove', (e) => {
+                if (e.touches.length > 0) {
+                    mouseX = (e.touches[0].clientX - windowHalfX) * 0.0015;
+                    mouseY = (e.touches[0].clientY - windowHalfY) * 0.0015;
+                }
+            });
+
+            // Window Resize Handler
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            // Animation Loop
+            let clock = new THREE.Clock();
+
+            function animate() {
+                requestAnimationFrame(animate);
+
+                const elapsedTime = clock.getElapsedTime();
+
+                // Smooth Lerp Camera movement
+                targetX += (mouseX - targetX) * 0.05;
+                targetY += (mouseY - targetY) * 0.05;
+
+                torusMesh.rotation.x = elapsedTime * 0.2 + targetY * 2;
+                torusMesh.rotation.y = elapsedTime * 0.25 + targetX * 2;
+
+                coreMesh.rotation.x = -elapsedTime * 0.3;
+                coreMesh.rotation.y = -elapsedTime * 0.4;
+
+                particleSystem.rotation.y = elapsedTime * 0.05 + targetX;
+                particleSystem.rotation.x = elapsedTime * 0.03 + targetY;
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+        }
+
+        function initMobileMenu() {
+            const btn = document.getElementById('mobileMenuBtn');
+            const menu = document.getElementById('mobileMenu');
+            if (btn && menu) {
+                btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+            }
+        }
+
+        function initProjectFilters() {
+            const filterBtns = document.querySelectorAll('#projectFilters .filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-brand-600', 'text-white');
+                        b.classList.add('bg-darkcard', 'text-gray-300');
+                    });
+                    btn.classList.remove('bg-darkcard', 'text-gray-300');
+                    btn.classList.add('bg-brand-600', 'text-white');
+
+                    const category = btn.getAttribute('data-filter');
+
+                    projectCards.forEach(card => {
+                        if (category === 'all' || card.getAttribute('data-category') === category) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        function selectEndpoint(ep) {
+            selectedEndpoint = ep;
+            document.querySelectorAll('.endpoint-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-950/60', 'border-brand-500/50');
+                btn.classList.add('bg-darkcard', 'border-gray-800');
+            });
+
+            const activeBtn = document.getElementById(`ep-${ep}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-darkcard', 'border-gray-800');
+                activeBtn.classList.add('bg-brand-950/60', 'border-brand-500/50');
+            }
+
+            updateApiPlayground();
+        }
+
+        function setApiLanguage(lang) {
+            selectedLanguage = lang;
+            document.querySelectorAll('.lang-tab').forEach(tab => {
+                tab.classList.remove('bg-brand-600', 'text-white');
+                tab.classList.add('bg-darkbg', 'text-gray-400');
+            });
+
+            const activeTab = document.getElementById(`lang-${lang}`);
+            if (activeTab) {
+                activeTab.classList.remove('bg-darkbg', 'text-gray-400');
+                activeTab.classList.add('bg-brand-600', 'text-white');
+            }
+
+            updateApiPlayground();
+        }
+
+        function updateApiPlayground() {
+            const snippetEl = document.getElementById('apiCodeSnippet');
+            let code = '';
+            const baseUrl = 'https://marcpolanescrich.dev';
+
+            if (selectedEndpoint === 'get-projects') {
+                if (selectedLanguage === 'js') {
+                    code = `// Consultar repositorios y proyectos de Marc Polan
+fetch('${baseUrl}/api/v1/projects')
+  .then(res => res.json())
+  .then(data => console.log('Proyectos:', data));`;
+                } else if (selectedLanguage === 'python') {
+                    code = `import requests
+res = requests.get("${baseUrl}/api/v1/projects")
+print(res.json())`;
+                } else {
+                    code = `curl -X GET "${baseUrl}/api/v1/projects"`;
+                }
+            } else if (selectedEndpoint === 'get-profile') {
+                if (selectedLanguage === 'js') {
+                    code = `// Consultar puesto actual en Vertical Ibérica y perfil
+fetch('${baseUrl}/api/v1/profile')
+  .then(r => r.json())
+  .then(console.log);`;
+                } else if (selectedLanguage === 'python') {
+                    code = `import requests
+print(requests.get("${baseUrl}/api/v1/profile").json())`;
+                } else {
+                    code = `curl -X GET "${baseUrl}/api/v1/profile"`;
+                }
+            } else if (selectedEndpoint === 'get-achievements') {
+                if (selectedLanguage === 'js') {
+                    code = `// Consultar logros técnicos e hitos empresariales
+fetch('${baseUrl}/api/v1/achievements')
+  .then(r => r.json())
+  .then(console.log);`;
+                } else if (selectedLanguage === 'python') {
+                    code = `import requests
+res = requests.get("${baseUrl}/api/v1/achievements")
+print(res.json())`;
+                } else {
+                    code = `curl -X GET "${baseUrl}/api/v1/achievements"`;
+                }
+            } else if (selectedEndpoint === 'get-github') {
+                if (selectedLanguage === 'js') {
+                    code = `fetch('${baseUrl}/api/v1/github/stats')
+  .then(r => r.json())
+  .then(console.log);`;
+                } else if (selectedLanguage === 'python') {
+                    code = `import requests
+print(requests.get("${baseUrl}/api/v1/github/stats").json())`;
+                } else {
+                    code = `curl -X GET "${baseUrl}/api/v1/github/stats"`;
+                }
+            }
+
+            snippetEl.textContent = code;
+        }
+
+        function executeApiTest() {
+            const jsonOutput = document.getElementById('apiJsonOutput');
+            const timeEl = document.getElementById('apiResponseTime');
+            const startTime = performance.now();
+
+            jsonOutput.textContent = "// Ejecutando consulta REST HTTP...";
+
+            setTimeout(() => {
+                let responseData = {};
+
+                if (selectedEndpoint === 'get-projects') {
+                    responseData = { status: 200, success: true, count: PORTFOLIO_DATA.projects.length, data: PORTFOLIO_DATA.projects };
+                } else if (selectedEndpoint === 'get-profile') {
+                    responseData = { status: 200, success: true, data: PORTFOLIO_DATA.profile };
+                } else if (selectedEndpoint === 'get-achievements') {
+                    responseData = { status: 200, success: true, achievements: PORTFOLIO_DATA.achievements };
+                } else if (selectedEndpoint === 'get-github') {
+                    responseData = {
+                        status: 200,
+                        success: true,
+                        github_user: "polanmarc",
+                        public_repos: 18,
+                        profile_url: "https://github.com/polanmarc"
+                    };
+                }
+
+                const duration = Math.round(performance.now() - startTime + Math.random() * 30);
+                timeEl.textContent = `${duration} ms`;
+                jsonOutput.textContent = JSON.stringify(responseData, null, 2);
+                showToast("Consulta REST executada amb èxit", "success");
+            }, 250);
+        }
+
+        async function fetchGithubStats() {
+            const syncBtn = document.getElementById('syncGithubBtn');
+            if (!syncBtn) return;
+            syncBtn.addEventListener('click', async () => {
+                syncBtn.innerHTML = '<i class="fa-solid fa-spinner animate-spin text-xs"></i> Actualizando...';
+                try {
+                    const res = await fetch('https://api.github.com/users/polanmarc');
+                    if (!res.ok) throw new Error('GitHub API limit');
+                    const data = await res.json();
+                    showToast(`Sincronizado con GitHub (${data.public_repos} repositorios)`, "success");
+                } catch (e) {
+                    showToast("Usando caché local de GitHub", "info");
+                } finally {
+                    syncBtn.innerHTML = '<i class="fa-solid fa-rotate text-xs"></i> Actualizar Estados';
+                }
+            });
+        }
+
+        function openProjectModal(id) {
+            const project = PORTFOLIO_DATA.projects.find(p => p.id === id);
+            if (!project) return;
+
+            const modal = document.getElementById('projectModal');
+            const content = document.getElementById('modalContent');
+
+            content.innerHTML = `
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="text-xs font-mono px-2.5 py-1 rounded bg-brand-950 text-brand-400 border border-brand-800">${project.repo}</span>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">${project.title}</h3>
+                <p class="text-gray-300 text-sm mb-4 leading-relaxed">${project.description}</p>
+                
+                <div class="space-y-3 mb-6">
+                    <h4 class="text-xs font-mono text-gray-400 uppercase tracking-wider">Puntos Destacados</h4>
+                    <ul class="space-y-1.5 text-xs text-gray-300 font-mono">
+                        ${project.highlights.map(h => `<li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-400"></i> ${h}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <div class="flex flex-wrap gap-2 mb-6">
+                    ${project.tech.map(t => `<span class="px-2.5 py-1 bg-darkbg rounded text-xs text-brand-400 font-mono">${t}</span>`).join('')}
+                </div>
+
+                <div class="pt-4 border-t border-gray-800 flex justify-end gap-3 font-mono text-xs">
+                    <a href="https://github.com/${project.repo}" target="_blank" class="px-4 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white font-medium flex items-center gap-2">
+                        <i class="fa-brands fa-github"></i> Ver en GitHub
+                    </a>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.add('hidden');
+        }
+
+        function copyCodeSnippet() {
+            const text = document.getElementById('apiCodeSnippet').textContent;
+            const dummy = document.createElement('textarea');
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+            showToast("Código copiado al portapapeles", "info");
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            const bgClass = type === "success" ? "bg-emerald-950 border-emerald-800 text-emerald-200" : "bg-darkcard border-gray-800 text-gray-200";
+            const icon = type === "success" ? "fa-circle-check text-emerald-400" : "fa-circle-info text-blue-400";
+
+            toast.className = `pointer-events-auto p-4 rounded-xl border ${bgClass} shadow-xl flex items-center gap-3 text-xs font-mono transition-all transform translate-y-2 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i> <span>${message}</span>`;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 50);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+export default function Toast({ toast }) { if (!toast) return null; return <div className="fixed bottom-6 right-6 z-[70] bg-darkcard border border-brand-500/40 shadow-xl rounded-xl px-4 py-3 text-sm text-gray-100"><i className={`fa-solid ${toast.type === 'info' ? 'fa-circle-info text-blue-400' : 'fa-circle-check text-brand-400'} mr-2`} />{toast.message}</div> }
